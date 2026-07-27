@@ -1,37 +1,26 @@
 ---
-import WritingLayout from '@layouts/writing-layout.astro';
-import { ScrollProgress } from '@components/misc';
-import { type CollectionEntry, getCollection } from 'astro:content';
-import { getReadingTime } from '@utils/index';
-const posts = await getCollection('writing');
-type Props = CollectionEntry<'writing'>;
-
-// const { slug } = Astro.params;
-// const post = posts.find((page) => page.slug === slug);
+import { type CollectionEntry, getCollection } from "astro:content";
+import { ScrollProgress } from "@components/misc";
+import WritingLayout from "@layouts/writing-layout.astro";
+import { getReadingTime } from "@utils/index";
+const posts = await getCollection("writing");
+type Props = CollectionEntry<"writing">;
 
 const { slug } = Astro.params;
-const slugStr = Array.isArray(slug) ? slug.join('/') : slug;
+const slugStr = Array.isArray(slug) ? slug.join("/") : slug;
 const post = posts.find((page) => page.slug === slugStr);
 
-if (!post) return Astro.redirect('/404');
+if (!post) return Astro.redirect("/404");
 
 const { Content } = await post.render();
 
 const readingTime = getReadingTime(post.body);
 
-// export async function getStaticPaths() {
-//     // Replace 'example1' and 'example2' with your actual slugs
-//     return [
-//         { params: { slug: 'example1' } },
-//         { params: { slug: 'example2' } },
-//     ];
-// }
 export async function getStaticPaths() {
-    const posts = await getCollection('writing');
-    posts.forEach(post => console.log(post.slug));
-    return posts.map(post => ({
-    params: { slug: post.slug }
-}));
+	const posts = await getCollection("writing");
+	return posts.map((post) => ({
+		params: { slug: post.slug },
+	}));
 }
 ---
 

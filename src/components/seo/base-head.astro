@@ -1,5 +1,5 @@
 ---
-import 'src/styles/global.css';
+import "src/styles/global.css";
 
 // all pages through the use of the <BaseHead /> component.
 interface Props {
@@ -10,7 +10,7 @@ interface Props {
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
-const { title, description, image = '/images/ogimage.png' } = Astro.props;
+const { title, description, image = "/images/ogimage.png" } = Astro.props;
 ---
 
 <!-- Add this before other head content -->
@@ -33,7 +33,7 @@ const { title, description, image = '/images/ogimage.png' } = Astro.props;
 </script>
 
 <!-- umami analytics -->{
-	import.meta.env.PROD && (
+	import.meta.env.PROD && import.meta.env.UMAMI_WEBSITE_ID && import.meta.env.UMAMI_TRACKING_URL && (
 		<script
 			async
 			defer
@@ -45,7 +45,7 @@ const { title, description, image = '/images/ogimage.png' } = Astro.props;
 
 <!-- clarity analytics -->
 {
-	import.meta.env.PROD && (
+	import.meta.env.PROD && import.meta.env.CLARITY_TRACKING_ID && (
 		<script
 			type='text/javascript'
 			set:html={`

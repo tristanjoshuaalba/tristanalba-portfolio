@@ -1,5 +1,6 @@
 export const SITE_TITLE = "Tristan Alba";
-export const SITE_DESCRIPTION = "Documenting experiments, systems, and thinking in motion";
+export const SITE_DESCRIPTION =
+	"Documenting experiments, systems, and thinking in motion";
 
 export interface MenuItem {
 	label: string;
@@ -24,17 +25,6 @@ export const menuItems: MenuItem[] = [
 	// 	url: "/projects",
 	// },
 ];
-
-export const title = "Tristan Alba";
-export const description = "Documenting experiments, systems, and thinking in motion";
-export const image = "/images/ogimage.png";
-export const url = "https://www.tristanalba.com";
-
-export const ogImage = {
-	src: "/images/ogimage.png",
-	alt: "Tristan Alba",
-};
-
 
 export const products = [
 	{
