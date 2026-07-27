@@ -1,30 +1,26 @@
 ---
-import ThoughtsLayout from '@layouts/thoughts-layout.astro';
-import { type CollectionEntry, getCollection } from 'astro:content';
-import { ScrollProgress } from '@components/misc';
-import { getReadingTime } from '@utils/index';
+import { type CollectionEntry, getCollection } from "astro:content";
+import { ScrollProgress } from "@components/misc";
+import ThoughtsLayout from "@layouts/thoughts-layout.astro";
+import { getReadingTime } from "@utils/index";
 
-const posts = await getCollection('thought');
-type Props = CollectionEntry<'thought'>;
-
-// const { slug } = Astro.params;
-// const post = posts.find((page) => page.slug === slug);
+const posts = await getCollection("thought");
+type Props = CollectionEntry<"thought">;
 
 const { slug } = Astro.params;
-const slugStr = Array.isArray(slug) ? slug.join('/') : slug;
+const slugStr = Array.isArray(slug) ? slug.join("/") : slug;
 const post = posts.find((page) => page.slug === slugStr);
 
-if (!post) return Astro.redirect('/404');
+if (!post) return Astro.redirect("/404");
 
 const readingTime = getReadingTime(post.body);
 const { Content } = await post.render();
 
 export async function getStaticPaths() {
-    const posts = await getCollection('thought');
-    posts.forEach(post => console.log(post.slug));
-    return posts.map(post => ({
-    params: { slug: post.slug }
-}));
+	const posts = await getCollection("thought");
+	return posts.map((post) => ({
+		params: { slug: post.slug },
+	}));
 }
 ---
 
